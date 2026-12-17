@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>資料タイトルをここに</title>
+<!--
+  document-design / E Apple風 テンプレート(A4比率 1000×1414・3ページ)
+  使い方: CSSは原則そのまま、テキストだけ差し替える。詰まったらページを増やす。
+  差し色は :root の3変数を同系色でまとめて変える(黒スタート禁止)。
+  候補: 朱 #E8441C / 紺 #1B4F9C / 深緑 #0E7A5F / 金 #B8860B / 青緑 #0E7C86
+-->
+<style>
+  :root{
+    --accent:#E8441C; --accent-dark:#B32E0E; --accent-bright:#FF7A4D;
+    --ink:#1d1d1f; --gray:#6e6e73; --card:#f5f5f7; --line:#e3e3e6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#e8e8ea;padding:40px 0;
+       font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:var(--ink)}
+  .page{position:relative;width:1000px;height:1414px;margin:0 auto 40px;background:#fff;
+        padding:84px 96px 96px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+  .grad{background:linear-gradient(90deg,var(--accent-dark),var(--accent-bright));
+        -webkit-background-clip:text;background-clip:text;color:transparent}
+  .kicker{font-size:16px;font-weight:700;letter-spacing:.3em;color:var(--accent)}
+  h1{font-size:48px;line-height:1.3;font-weight:800;margin-top:20px}
+  h2{font-size:28px;line-height:1.45;font-weight:800;margin:56px 0 30px}
+  h3{font-size:22px;font-weight:800;margin:36px 0 16px}
+  .lead{margin-top:28px;font-size:20px;line-height:1.75;color:var(--gray);max-width:720px}
+  p{font-size:18px;line-height:1.8;letter-spacing:.02em;max-width:720px;margin-top:18px}
+  ul{margin:18px 0 0 1.2em}
+  li{font-size:18px;line-height:1.85;padding:5px 0}
+  .cover{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .cover .lead{margin-left:auto;margin-right:auto}
+  .meta{display:flex;gap:48px;margin-top:56px;font-size:15px;color:var(--gray);text-align:left}
+  .meta b{display:block;font-size:18px;color:var(--ink);margin-top:6px}
+  .toc{margin-top:72px;width:100%;max-width:640px;text-align:left}
+  .toc div{display:flex;justify-content:space-between;font-size:17px;
+           padding:16px 4px;border-bottom:1px solid var(--line)}
+  .toc span{color:var(--gray)}
+  table{width:100%;border-collapse:collapse;margin-top:24px}
+  th,td{font-size:15.5px;line-height:1.6;padding:16px 18px;text-align:left;
+        border-bottom:1px solid var(--line)}
+  th{font-weight:800;background:var(--card)}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+  .kpi{background:var(--card);border-radius:18px;padding:28px}
+  .kpi .num{font-size:48px;font-weight:800;line-height:1.1}
+  .kpi .label{font-size:14.5px;color:var(--gray);margin-top:8px}
+  .callout{margin-top:36px;background:var(--card);border-left:6px solid var(--accent);
+           border-radius:0 18px 18px 0;padding:28px 32px}
+  .callout p{font-size:19px;margin-top:0}
+  .source{margin-top:24px;font-size:13.5px;color:var(--gray);line-height:1.7}
+  .foot{position:absolute;left:96px;right:96px;bottom:48px;display:flex;justify-content:space-between;
+        font-size:14px;color:var(--gray);border-top:1px solid var(--line);padding-top:16px}
+  @media screen and (max-width:1032px){
+    body{padding:20px 0}
+    .page{width:auto;height:auto;min-width:0;margin:0 16px 24px;
+          padding:clamp(24px,6vw,84px) clamp(20px,7vw,96px);overflow:visible;overflow-wrap:anywhere}
+    .foot{position:static;margin-top:36px;gap:12px}
+  }
+  @media screen and (max-width:560px){
+    h1{font-size:clamp(28px,8vw,36px)}
+    .meta{flex-wrap:wrap;justify-content:center;gap:16px 24px;margin-top:32px}
+    .toc{margin-top:36px}
+    .toc div{gap:12px}
+    th,td{padding:10px}
+    .kpis{grid-template-columns:1fr;gap:12px}
+    .kpi,.callout{padding:18px 20px}
+  }
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff;padding:0}
+    /* Fit the 1000 × 1414 design to A4 without spilling onto another page. */
+    .page{zoom:.7935;box-shadow:none;margin:0;break-after:page;print-color-adjust:exact}
+    .page:last-child{break-after:auto}
+    .grad{background:none;color:var(--accent-dark)}
+  }
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<section class="page cover">
+  <div class="kicker">KICKER</div>
+  <h1>タイトルは<span class="grad">主張</span>を一文で</h1>
+  <p class="lead">リード文。誰に向けた何の資料か、読むと何が分かるかを2〜3行で。</p>
+  <div class="meta">
+    <div>日付<b>2026.12.08</b></div>
+    <div>担当<b>名前</b></div>
+    <div>対象<b>対象者</b></div>
+  </div>
+  <div class="toc">
+    <div>1. 見出しは主張文にする<span>02</span></div>
+    <div>2. 要点は表と数字で拾えるように<span>02</span></div>
+    <div>3. 課題と次のアクション<span>03</span></div>
+  </div>
+  <div class="foot"><span>資料名</span><span>01 / 03</span></div>
+</section>
+
+<!-- 2 本体前半 -->
+<section class="page">
+  <div class="kicker">01</div>
+  <h2 style="margin-top:16px">見出しは主張文にする</h2>
+  <p>本文は18px・行間1.8。紙面では1行30〜40文字を目安とし、本文の幅は720px前後にする。</p>
+  <table>
+    <tr><th>項目</th><th>内容</th><th>状態</th></tr>
+    <tr><td>項目A</td><td>内容を短く</td><td>完了</td></tr>
+    <tr><td>項目B</td><td>内容を短く</td><td>進行中</td></tr>
+    <tr><td>項目C</td><td>内容を短く</td><td>要確認</td></tr>
+  </table>
+  <div class="kpis">
+    <div class="kpi"><div class="num grad">6</div><div class="label">KPIラベル</div></div>
+    <div class="kpi"><div class="num">72</div><div class="label">KPIラベル</div></div>
+    <div class="kpi"><div class="num">1</div><div class="label">KPIラベル</div></div>
+  </div>
+  <p class="source">出典: 著者名(年)「資料名」。「推定」「要確認」は明記する。</p>
+  <div class="foot"><span>資料名</span><span>02 / 03</span></div>
+</section>
+
+<!-- 3 本体後半 -->
+<section class="page">
+  <div class="kicker">02</div>
+  <h2 style="margin-top:16px">課題は隠さず、先に言い切る</h2>
+  <div class="callout"><p>課題のコールアウト。いちばん大事な注意点をここに1つ。</p></div>
+  <h3>補足</h3>
+  <ul>
+    <li>箇条書きは行間1.85、上下に余白</li>
+    <li>間違えやすいポイントを短く</li>
+    <li>説明台本がある場合はここに</li>
+  </ul>
+  <h3>次のアクション</h3>
+  <p>誰が・いつまでに・何をするかを一文で。</p>
+  <div class="foot"><span>資料名</span><span>03 / 03</span></div>
+</section>
+
+</body>
+</html>
