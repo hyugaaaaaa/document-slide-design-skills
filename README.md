@@ -33,6 +33,21 @@ cp -R document-design slide-design ~/.claude/skills/
 
 Invoke `/document-design` or `/slide-design`. Specify your preferred output language in the prompt.
 
+### Claude on the web
+
+Enable **Create and edit files** in Claude's settings. Make a separate ZIP for each skill. Each ZIP should contain the matching skill folder at its top level, with `SKILL.md`, the HTML template, and the scripts inside it.
+
+Run these commands from the root of a Git clone.
+
+```sh
+git archive --format=zip --output=document-design.zip HEAD document-design
+git archive --format=zip --output=slide-design.zip HEAD slide-design
+```
+
+Upload each ZIP in **Plugins → Add → Upload plugin** and enable the skill. If your sidebar shows **Customize**, use **Customize → Skills → ＋ → Create skill → Upload a skill**. Start a chat and ask for the skill by name. See [Claude's custom skill installation guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+The web skills create downloadable HTML. Run the macOS image OCR and same-Wi-Fi phone preview on a local computer when those checks are needed.
+
 ## Review the output
 
 - **Layout check.** `check-layout.mjs` renders the HTML at desktop and mobile widths and with print CSS. It reports clipping, footer collisions, and unintended overlaps between text and graphics by page or slide.

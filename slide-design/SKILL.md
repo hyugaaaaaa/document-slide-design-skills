@@ -9,11 +9,11 @@ Create HTML slides. Use document-design for documents meant to be read.
 
 ## Required rules
 
-1. **Start from the bundled `template-apple.html`.** Keep the scaling to fit the viewport width and height inside `#viewer`, the navigation buttons, and the print CSS when replacing the content or changing the slide count.
+1. **Start from the bundled [template-apple.html](template-apple.html).** Keep the scaling to fit the viewport width and height inside `#viewer`, the navigation buttons, and the print CSS when replacing the content or changing the slide count.
 2. **Use all four `.grad` declarations below for gradient text on screen.**
 3. **Write each slide title as a complete sentence that states a takeaway.** The titles alone should tell the story.
 4. **Use one piece of visual evidence per slide.** Remove elements unrelated to the takeaway.
-5. **Complete every item in the verification checklist before delivery.** Fix any issues the checklist reveals.
+5. **Run the available verification checks before delivery.** Fix any issues found and state which checks were unavailable.
 
 ## Workflow
 
@@ -86,13 +86,13 @@ Use these values for the 1280×720 layout. The reference check on December 8, 20
 
 ## Pre-delivery layout check
 
-Run the bundled [check-layout.mjs](scripts/check-layout.mjs) after preparing the candidate HTML.
+After preparing the candidate HTML, run the bundled [check-layout.mjs](scripts/check-layout.mjs) when the required tools are available.
 
 ```sh
 node "<skill-directory>/scripts/check-layout.mjs" "<candidate-html>" --review-dir "<review-directory>"
 ```
 
-The script uses Chromium to render desktop, phone-width, and print layouts. It checks every slide, including slides hidden in the viewer. It reports slide overflow, footer overlap, and collisions between text blocks or between figures and labels. Each report identifies the slide number, heading, and affected elements. Collision reports identify both elements. Exit code `1` indicates a layout issue, potential overlap in text drawn into an image or canvas, or a failure to capture a render or run OCR. Exit code `2` indicates an execution error. The script requires Node.js, Playwright (including the version bundled with Codex), and either Chrome or Playwright’s Chromium. Automated image checks require macOS and Swift. If the automated check is unavailable, render and review all three layouts in an available browser and record which checks you could not run.
+The script uses Chromium to render desktop, phone-width, and print layouts. It checks every slide, including slides hidden in the viewer. It reports slide overflow, footer overlap, and collisions between text blocks or between figures and labels. Each report identifies the slide number, heading, and affected elements. Collision reports identify both elements. Exit code `1` indicates a layout issue, potential overlap in text drawn into an image or canvas, or a failure to capture a render or run OCR. Exit code `2` indicates an execution error. The script requires Node.js, Playwright (including the version bundled with Codex), and either Chrome or Playwright’s Chromium. Automated image checks require macOS and Swift. If automation is unavailable, use any available browser to review desktop, phone-width, and print layouts. If the environment has no browser, review the HTML and CSS for layout and print rules. In the handoff, list which rendered checks remain pending.
 
 The checker automatically measures the bounds of images, SVGs, canvases, and template charts. Add `data-layout-figure` to CSS-drawn figures or individual SVG shapes that need their own collision checks. For a label intentionally placed over a figure, wrap just that figure and label in an element with `data-layout-overlay`. The checker still looks for collisions outside that group, slide overflow, and footer overlap.
 
@@ -101,7 +101,7 @@ On flagged slides, keep the font sizes and line height and split the content int
 ## Check text in graphics and review on a phone
 
 1. The layout checker uses macOS Vision OCR for images and checks where text is drawn in 2D canvases. For images, it reads the original rendering and versions separated by text color, then reports potentially overlapping text regions with their slide numbers. It can check canvas text drawn in the same color by comparing drawing positions. Mark elements such as CSS background images with `data-layout-raster`. Use `review.json` and the corresponding PNGs to review flagged areas and text inside figures. Inspect the PNGs for text that is hard for OCR to separate, such as same-color or low-resolution text, and for text pasted into a canvas as an image. Fix layout issues while preserving type sizes. Split crowded figures across slides when needed, then rerun the check.
-2. Open the same candidate HTML on a physical phone. Use an existing device preview or run the command below and open the displayed URL from a device on the same Wi-Fi network. The preview serves the specified HTML file. Stop it with Ctrl+C when finished.
+2. Open the same candidate HTML on a physical phone. Use an existing device preview or run the command below and open the displayed URL from a device on the same Wi-Fi network. Run the preview on a computer reachable from the phone. In a hosted session such as Claude on the web, download the HTML and use a local computer for the Wi-Fi preview. Stop the preview with Ctrl+C when finished.
 
 ```sh
 node "<skill-directory>/scripts/preview-on-phone.mjs" "<candidate-html>" "<Wi-Fi IPv4 address>"
@@ -111,7 +111,7 @@ node "<skill-directory>/scripts/preview-on-phone.mjs" "<candidate-html>" "<Wi-Fi
 
 ## Verification checklist
 
-Complete every item before delivery.
+Complete each available check. Record any browser, OCR, or physical-phone checks that remain pending.
 
 - [ ] The screen styles for `.grad` include all four CSS declarations.
 - [ ] The gradient class is present on the statement and KPI, and one chart bar uses `.bar-hot`.
@@ -125,5 +125,5 @@ Complete every item before delivery.
 
 ## Deliverable
 
-- Deliver one finished HTML file. Keep the handoff brief and mention the accent color used.
+- Deliver one standalone `.html` file as a download or with a file link the user can open. In Claude on the web, attach the HTML file to the response. Mention the accent color and any pending checks.
 - If essential information is missing, identify what is needed and ask for it.
