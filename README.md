@@ -1,5 +1,7 @@
 # Document and Slide Design Skills
 
+[English](README.en.md)
+
 CodexでHTMLの資料と発表用スライドを作るための2つのスキルです。同梱テンプレートの差し色を変えて使えます。
 
 | スキル | できること |
