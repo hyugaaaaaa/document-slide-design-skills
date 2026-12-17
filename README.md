@@ -6,12 +6,12 @@ Turn notes, briefs, or reference material into standalone HTML documents and pre
 
 | Skill | What it creates |
 | --- | --- |
-| [`document-design`](https://github.com/hyugaaaaaa/skill/tree/main/document-design) | A4 reports, guides, and reference documents. The layout adapts to narrow screens and prints one designed page per A4 sheet. |
-| [`slide-design`](https://github.com/hyugaaaaaa/skill/tree/main/slide-design) | 16:9 HTML presentations with slide navigation, layout scaling for smaller screens, and one printed page per slide. |
+| [`document-design`](https://github.com/hyugaaaaaa/document-slide-design-skills/tree/main/document-design) | A4 reports, guides, and reference documents. The layout adapts to narrow screens and prints one designed page per A4 sheet. |
+| [`slide-design`](https://github.com/hyugaaaaaa/document-slide-design-skills/tree/main/slide-design) | 16:9 HTML presentations with slide navigation, layout scaling for smaller screens, and one printed page per slide. |
 
 ## Install
 
-Clone or download the [repository](https://github.com/hyugaaaaaa/skill) and run the commands for your agent from the repository root. Copy both folders to keep the instructions, templates, and supporting scripts together.
+Clone or download the [repository](https://github.com/hyugaaaaaa/document-slide-design-skills) and run the commands for your agent from the repository root. Copy both folders to keep the instructions, templates, and supporting scripts together.
 
 ### Codex
 
