@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>タイトルをここに</title>
+<title>Project Update — 16:9 Slide Template</title>
 <!--
-  slide-design / E Apple風 テンプレート(1280×720・6枚)
-  使い方: CSSは原則そのまま、テキストだけ差し替える。
-  差し色を変える場合は :root の --accent / --accent-dark / --accent-bright を
-  同系色でまとめて変える(黒スタート禁止)。
-  候補: 朱 #E8441C / 紺 #1B4F9C / 深緑 #0E7A5F / 金 #B8860B / 青緑 #0E7C86
+  slide-design / Apple-style template (1280 × 720, 6 slides)
+  Replace the sample copy and keep the CSS.
+  To change the accent, set all three :root accent variables to shades of the same hue.
+  Start the gradient with the dark accent shade. Available colors include vermilion #E8441C,
+  navy #1B4F9C, deep green #0E7A5F, gold #B8860B, and teal #0E7C86.
 -->
 <style>
   :root{
@@ -83,75 +83,75 @@
 <main id="viewer">
 <div id="stage">
 
-  <!-- 1 表紙 -->
+  <!-- 1. Cover -->
   <section class="slide center active">
-    <div class="kicker">KICKER</div>
-    <h1>タイトルは<span class="grad">主張</span>を一文で</h1>
-    <p class="lead">リード文は1〜2行。誰に向けた何の話かを短く。</p>
+    <div class="kicker">PROJECT UPDATE</div>
+    <h1>Support should <span class="grad">pilot first</span></h1>
+    <p class="lead">A sample briefing on pilot readiness and the rollout decision.</p>
     <div class="meta">
-      <div>日付<b>2026.12.08</b></div>
-      <div>担当<b>名前</b></div>
-      <div>対象<b>対象者</b></div>
+      <div>Date<b>December 8, 2026</b></div>
+      <div>Presenter<b>Project team</b></div>
+      <div>Audience<b>Team leads</b></div>
     </div>
   </section>
 
-  <!-- 2 ステートメント -->
+  <!-- 2. Main takeaway -->
   <section class="slide center statement">
-    <div class="kicker">結論</div>
-    <h2>結論を<span class="grad">大きな一文</span>で伝える</h2>
+    <div class="kicker">RECOMMENDATION</div>
+    <h2>Start with <span class="grad">one team</span> and expand after the pilot.</h2>
   </section>
 
-  <!-- 3 要点(3カラム) -->
+  <!-- 3. Readiness (three columns) -->
   <section class="slide">
-    <div class="kicker">要点</div>
-    <h2>タイトルは項目名ではなく主張文にする</h2>
+    <div class="kicker">READINESS</div>
+    <h2>Setup is complete and training has begun</h2>
     <div class="cols">
-      <div class="col"><div class="n">01</div><h3>見出し</h3><p>本文は3行まで。長くなったら文を短くする。</p></div>
-      <div class="col"><div class="n">02</div><h3>見出し</h3><p>本文は3行まで。長くなったら文を短くする。</p></div>
-      <div class="col"><div class="n">03</div><h3>見出し</h3><p>本文は3行まで。長くなったら文を短くする。</p></div>
+      <div class="col"><div class="n">01</div><h3>Setup</h3><p>All six checks passed.</p></div>
+      <div class="col"><div class="n">02</div><h3>Training</h3><p>72 staff received invitations.</p></div>
+      <div class="col"><div class="n">03</div><h3>Approval</h3><p>The launch date needs sign-off.</p></div>
     </div>
-    <div class="foot"><span>資料名</span><span>03 / 06</span></div>
+    <div class="foot"><span>Project Update</span><span>03 / 06</span></div>
   </section>
 
-  <!-- 4 比較(推奨側を強調) -->
+  <!-- 4. Comparison (highlight the recommendation) -->
   <section class="slide">
-    <div class="kicker">比較</div>
-    <h2>比べるなら、推奨を先に言い切る</h2>
+    <div class="kicker">ROLLOUT OPTIONS</div>
+    <h2>A pilot gives us time to fix issues</h2>
     <div class="vs">
-      <div class="card"><h3>案A</h3><ul><li>特徴を短く</li><li>特徴を短く</li><li>弱点も正直に</li></ul></div>
-      <div class="card pick"><h3>案B(推奨)</h3><ul><li>特徴を短く</li><li>特徴を短く</li><li>推奨する理由</li></ul></div>
+      <div class="card"><h3>Full rollout</h3><ul><li>Launches for all teams at once</li><li>Reaches more staff on day one</li><li>Requires wider launch support</li></ul></div>
+      <div class="card pick"><h3>Pilot (recommended)</h3><ul><li>Starts with Support</li><li>Limits first-week support needs</li><li>Leaves time to fix issues</li></ul></div>
     </div>
-    <div class="foot"><span>資料名</span><span>04 / 06</span></div>
+    <div class="foot"><span>Project Update</span><span>04 / 06</span></div>
   </section>
 
-  <!-- 5 数字 -->
+  <!-- 5. Training completion -->
   <section class="slide">
-    <div class="kicker">数字</div>
-    <h2>原則の効果は、数字で証明されている</h2>
+    <div class="kicker">TRAINING COMPLETION</div>
+    <h2>Support leads in training completion</h2>
     <div class="kpi-row">
-      <div class="kpi"><div class="num grad">0.89</div><div class="label">大きな数字は1つだけ</div></div>
+      <div class="kpi"><div class="num grad">80%</div><div class="label">of Support staff trained</div></div>
       <div class="bars">
-        <div class="bar"><span>項目A</span><div class="track"><div class="fill bar-hot" style="width:80%"></div></div><span class="val">80</span></div>
-        <div class="bar"><span>項目B</span><div class="track"><div class="fill" style="width:55%"></div></div><span class="val">55</span></div>
-        <div class="bar"><span>項目C</span><div class="track"><div class="fill" style="width:30%"></div></div><span class="val">30</span></div>
+        <div class="bar"><span>Support</span><div class="track"><div class="fill bar-hot" style="width:80%"></div></div><span class="val">80%</span></div>
+        <div class="bar"><span>Product</span><div class="track"><div class="fill" style="width:55%"></div></div><span class="val">55%</span></div>
+        <div class="bar"><span>Finance</span><div class="track"><div class="fill" style="width:30%"></div></div><span class="val">30%</span></div>
       </div>
     </div>
-    <p class="source">出典: 著者名(年)「論文・資料名」</p>
-    <div class="foot"><span>資料名</span><span>05 / 06</span></div>
+    <p class="source">Source: Illustrative training tracker (sample data)</p>
+    <div class="foot"><span>Project Update</span><span>05 / 06</span></div>
   </section>
 
-  <!-- 6 まとめ -->
+  <!-- 6. Summary and next action -->
   <section class="slide">
-    <div class="kicker">まとめ</div>
-    <h2>覚えてほしいのは、この3つだけ</h2>
-    <p class="summary">1. <b>主張</b>を一文で言えること<br>2. 証拠は<b>1つ</b>に絞ること<br>3. 余計な要素を<b>削る</b>こと</p>
-    <span class="next">次のアクション →</span>
-    <div class="foot"><span>資料名</span><span>06 / 06</span></div>
+    <div class="kicker">NEXT STEPS</div>
+    <h2>Approval is the next step for the pilot</h2>
+    <p class="summary">1. Start with <b>Support</b>.<br>2. Gather <b>feedback</b> in week one.<br>3. Use the results to plan the <b>wider rollout</b>.</p>
+    <span class="next">Send readiness summary by December 15 →</span>
+    <div class="foot"><span>Project Update</span><span>06 / 06</span></div>
   </section>
 
 </div>
 </main>
-<nav id="nav" aria-label="スライド操作"><button type="button" onclick="move(-1)">← 前へ</button><button type="button" onclick="move(1)">次へ →</button></nav>
+<nav id="nav" aria-label="Slide navigation"><button type="button" onclick="move(-1)">← Previous</button><button type="button" onclick="move(1)">Next →</button></nav>
 <script>
   const viewer=document.getElementById('viewer');
   const stage=document.getElementById('stage');

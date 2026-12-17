@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>資料タイトルをここに</title>
+<title>Project Status Report — A4 Template</title>
 <!--
-  document-design / E Apple風 テンプレート(A4比率 1000×1414・3ページ)
-  使い方: CSSは原則そのまま、テキストだけ差し替える。詰まったらページを増やす。
-  差し色は :root の3変数を同系色でまとめて変える(黒スタート禁止)。
-  候補: 朱 #E8441C / 紺 #1B4F9C / 深緑 #0E7A5F / 金 #B8860B / 青緑 #0E7C86
+  document-design / Apple-style template (1000 × 1414 A4 ratio, 3 pages)
+  Replace the sample copy and keep the CSS. Add pages when the content needs more room.
+  To change the accent, set all three :root accent variables to shades of the same hue.
+  Start the gradient with the dark accent shade. Available colors include vermilion #E8441C,
+  navy #1B4F9C, deep green #0E7A5F, gold #B8860B, and teal #0E7C86.
 -->
 <style>
   :root{
@@ -79,58 +80,58 @@
 </head>
 <body>
 
-<!-- 1 表紙 -->
+<!-- 1. Cover -->
 <section class="page cover">
-  <div class="kicker">KICKER</div>
-  <h1>タイトルは<span class="grad">主張</span>を一文で</h1>
-  <p class="lead">リード文。誰に向けた何の資料か、読むと何が分かるかを2〜3行で。</p>
+  <div class="kicker">PROJECT STATUS REPORT</div>
+  <h1>The pilot is <span class="grad">on track</span></h1>
+  <p class="lead">This sample report shows what the project team has completed and which approval is still needed before the pilot.</p>
   <div class="meta">
-    <div>日付<b>2026.12.08</b></div>
-    <div>担当<b>名前</b></div>
-    <div>対象<b>対象者</b></div>
+    <div>Date<b>December 8, 2026</b></div>
+    <div>Owner<b>Project team</b></div>
+    <div>Audience<b>Team leads</b></div>
   </div>
   <div class="toc">
-    <div>1. 見出しは主張文にする<span>02</span></div>
-    <div>2. 要点は表と数字で拾えるように<span>02</span></div>
-    <div>3. 課題と次のアクション<span>03</span></div>
+    <div>1. Workstream status<span>02</span></div>
+    <div>2. Readiness metrics<span>02</span></div>
+    <div>3. Approval and next steps<span>03</span></div>
   </div>
-  <div class="foot"><span>資料名</span><span>01 / 03</span></div>
+  <div class="foot"><span>Project Status Report</span><span>01 / 03</span></div>
 </section>
 
-<!-- 2 本体前半 -->
+<!-- 2. Progress and metrics -->
 <section class="page">
   <div class="kicker">01</div>
-  <h2 style="margin-top:16px">見出しは主張文にする</h2>
-  <p>本文は18px・行間1.8。紙面では1行30〜40文字を目安とし、本文の幅は720px前後にする。</p>
+  <h2 style="margin-top:16px">Setup is complete and training is underway</h2>
+  <p>The pilot environment has passed all six setup checks. Team leads are tracking training attendance before the launch review.</p>
   <table>
-    <tr><th>項目</th><th>内容</th><th>状態</th></tr>
-    <tr><td>項目A</td><td>内容を短く</td><td>完了</td></tr>
-    <tr><td>項目B</td><td>内容を短く</td><td>進行中</td></tr>
-    <tr><td>項目C</td><td>内容を短く</td><td>要確認</td></tr>
+    <tr><th>Workstream</th><th>Update</th><th>Status</th></tr>
+    <tr><td>Setup</td><td>Environment checks passed</td><td>Complete</td></tr>
+    <tr><td>Training</td><td>Invitations sent</td><td>In progress</td></tr>
+    <tr><td>Approval</td><td>Launch date awaits sign-off</td><td>Pending</td></tr>
   </table>
   <div class="kpis">
-    <div class="kpi"><div class="num grad">6</div><div class="label">KPIラベル</div></div>
-    <div class="kpi"><div class="num">72</div><div class="label">KPIラベル</div></div>
-    <div class="kpi"><div class="num">1</div><div class="label">KPIラベル</div></div>
+    <div class="kpi"><div class="num grad">6</div><div class="label">Checks passed</div></div>
+    <div class="kpi"><div class="num">72</div><div class="label">Staff invited</div></div>
+    <div class="kpi"><div class="num">1</div><div class="label">Approval pending</div></div>
   </div>
-  <p class="source">出典: 著者名(年)「資料名」。「推定」「要確認」は明記する。</p>
-  <div class="foot"><span>資料名</span><span>02 / 03</span></div>
+  <p class="source">Source: Illustrative project tracker (sample data)</p>
+  <div class="foot"><span>Project Status Report</span><span>02 / 03</span></div>
 </section>
 
-<!-- 3 本体後半 -->
+<!-- 3. Approval and next steps -->
 <section class="page">
   <div class="kicker">02</div>
-  <h2 style="margin-top:16px">課題は隠さず、先に言い切る</h2>
-  <div class="callout"><p>課題のコールアウト。いちばん大事な注意点をここに1つ。</p></div>
-  <h3>補足</h3>
+  <h2 style="margin-top:16px">One approval remains before launch</h2>
+  <div class="callout"><p>The project sponsor must approve the launch date before the team can send pilot invitations.</p></div>
+  <h3>What the sponsor will review</h3>
   <ul>
-    <li>箇条書きは行間1.85、上下に余白</li>
-    <li>間違えやすいポイントを短く</li>
-    <li>説明台本がある場合はここに</li>
+    <li>Results from the six setup checks</li>
+    <li>Training completion for the pilot group</li>
+    <li>Staffing for the first week of the pilot</li>
   </ul>
-  <h3>次のアクション</h3>
-  <p>誰が・いつまでに・何をするかを一文で。</p>
-  <div class="foot"><span>資料名</span><span>03 / 03</span></div>
+  <h3>Next step</h3>
+  <p>The project lead will send the readiness summary to the sponsor by December 15.</p>
+  <div class="foot"><span>Project Status Report</span><span>03 / 03</span></div>
 </section>
 
 </body>
