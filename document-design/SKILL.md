@@ -1,30 +1,35 @@
 ---
 name: document-design
-description: Generates HTML documents/reports (A4, 3 pages) with an Apple-style design system — assertion headings, KPI numbers, tables, one accent-color gradient. Use this skill when the user asks for a document, report, 資料, レポート, or 文書 to read. For presentation slides (スライド・プレゼン), use slide-design instead.
+description: Creates HTML documents and reports (A4, three pages by default) using an Apple-style design system with headings that state a takeaway, large KPI figures, tables, and a single accent-color gradient. Use for reports, reference guides, and other documents meant to be read. Use slide-design for presentations.
 ---
 
 # document-design
 
-HTML資料(読むドキュメント)を作る。スライドは slide-design を使う。
+Create HTML documents for reading. Use slide-design for presentation slides.
 
-## 絶対ルール(例外なし)
-1. **同梱の `template-apple.html` を土台にする。** 本文・表・ページ数を差し替えるときも、画面幅に応じた表示と印刷用のCSSを引き継ぐ。
-2. **画面用のグラデーション文字には、下記の `.grad` の4つの指定を使う。**
-3. **見出しは主張文**。出典行を入れ、「推定」「要確認」は明記する。
-4. **2ページに詰め込まない**。詰まったらページを増やす(基本3ページ)。
-5. **出力前に検証チェックリストを全項目確認する**。1つでもNOなら直してから出す。
+## Required rules
 
-## 手順
-1. 内容量に応じてページ数を決める。基本は3ページ: ①表紙(タイトル+リード+メタ+目次) ②本体前半(一覧表+KPI) ③本体後半(課題コールアウト+補足)
-   - 章や表が増えたら本体ページを増やす。内容が少なければ2ページに収める
-   - ページ数を固定するために内容を削ったり、水増ししたりしない
-2. 差し色を決める(決定表)。指定がなければ朱がデフォルト
-3. テンプレートをコピーし、テキストを差し替える。必須CSSが入っているか確認する
-4. グラデーション必須2か所を入れる: KPI大数字 `class="num grad"` / 表紙タイトルか強調語 `<span class="grad">`
-5. フォントサイズ表と文字組みに合わせる。目次とページ番号を実際の構成と一致させる
-6. 検証チェックリストを確認してから出力する
+1. **Start from the bundled `template-apple.html`.** Keep its responsive layout and print CSS when replacing the body text, tables, or pages.
+2. **Use all four `.grad` declarations below for gradient text on screen.**
+3. **Write headings that state a takeaway.** Include source lines and explicitly mark content as “Estimated” or “Needs verification” where applicable.
+4. **Add pages when the content needs more room.** Use three pages as the default and avoid squeezing dense content into two.
+5. **Complete every item in the verification checklist before delivery.** Fix any issues the checklist reveals.
 
-## 必須CSS(そのままコピー。書き換え・省略禁止)
+## Workflow
+
+1. Match the page count to the content. The default is three pages. Use the first for the cover (title, lead, metadata, and table of contents), the second for the main table and KPIs, and the third for issue callouts and supporting details.
+   - Add body pages for additional sections or tables. Two pages are adequate for shorter material.
+   - Keep the content complete and avoid padding it to reach a fixed page count.
+2. Choose an accent from the table below. Vermilion is the default.
+3. Copy the template and replace the text. Check that all required CSS is present.
+4. Use the gradient in two required places. Set the large KPI figure to `class="num grad"` and wrap the cover title or an emphasized phrase in `<span class="grad">`.
+5. Follow the type sizes and spacing below. Match the table of contents and page numbers to the actual document structure.
+6. Complete the verification checklist before delivering the file.
+
+## Required CSS
+
+Copy this block as written, with all declarations intact.
+
 ```css
 :root{
   --accent:#E8441C;
@@ -39,69 +44,85 @@ HTML資料(読むドキュメント)を作る。スライドは slide-design を
 }
 ```
 
-## 差し色の決定表(:rootの3変数だけ差し替える)
-| 指定 | --accent | --accent-dark | --accent-bright |
+## Accent palette
+
+To change the accent, update only the three variables in `:root`.
+
+| Requested color | --accent | --accent-dark | --accent-bright |
 |---|---|---|---|
-| 朱(デフォルト) | #E8441C | #B32E0E | #FF7A4D |
-| 紺 | #1B4F9C | #123A75 | #4D94E0 |
-| 深緑 | #0E7A5F | #0A5C47 | #1FC79B |
-| 金 | #B8860B | #8A6508 | #EFC94C |
-| 青緑 | #0E7C86 | #0A5C64 | #22C9C4 |
-候補にない色を指定されたら、accentをその色にし、dark=明度-25%、bright=明度+25%で作る。グラデーション開始色を黒(#000/#1d1d1f)にしない(同系色の濃→明)。
+| Vermilion (default) | #E8441C | #B32E0E | #FF7A4D |
+| Navy blue | #1B4F9C | #123A75 | #4D94E0 |
+| Deep green | #0E7A5F | #0A5C47 | #1FC79B |
+| Gold | #B8860B | #8A6508 | #EFC94C |
+| Teal | #0E7C86 | #0A5C64 | #22C9C4 |
 
-## デザイン(デフォルトはApple風。これ以外は明示指定時のみ)
-白地、大きな見出し、表紙は中央寄せ、補助文字はグレー(#6e6e73)、差し色はグラデーション+キッカー/セクション番号/強調語のみ、角丸カード。色は差し色1色+モノクロ。
-- ロゴ指定時: 表紙72px・他ページ34px、ヘッダー左、base64埋め込み
-- フッターに資料名とページ番号(01 / 03 形式)
-- スマホでは本文18pxを保ち、画面幅に合わせて段組みと改行を調整する。印刷はA4縦で、各 `.page` を1ページずつ出力する。グラデーション文字は印刷時に濃い差し色で表示する。
+For a custom color, set `--accent` to the requested color and adjust its lightness by −25% for `--accent-dark` and +25% for `--accent-bright`. Start the gradient with the darker shade of the accent and keep black (`#000` or `#1d1d1f`) out of the gradient start.
 
-## フォントサイズと文字組み(幅1000px・A4。調査2026-12-08: 印刷本文10–12pt換算、デジタル庁指針)
-- 文書タイトル44–48px / H1 35px / H2 28px / H3 22px
-- リード20px(行間1.75) / 本文18px(行間1.8、字間.02em、1行30–40文字)
-- 表内15.5px(セル余白16px 18px) / キャプション14px / 出典13.5px / フッター14px
-- KPI 48px、ラベル14.5px / 目次17px / コールアウト19px
-- 見出し下マージン30px、セクション間56px
+## Design
 
-## Gotchas(つまずきやすい点)
-- グラデーションが消える最大原因は `.grad` の4行セットの欠落。特に `color:transparent` と `-webkit-background-clip:text` を落としやすい
-- テンプレートを「参考」にして書き直すと崩れる。コピーしてテキストだけ差し替える
-- 複数案ビューアを作る場合: iframe禁止(アプリ内プレビューで空白になる)、1ファイルにボタン切替で埋め込む。各案のbody向けレイアウトを残すと位置がずれるのでfont-familyだけ残す
+Use the Apple-style design by default. Change the style when requested explicitly.
 
-## 出力前のレイアウト検査
+Use a white background, large headings, a centered cover, gray secondary text (`#6e6e73`), and rounded cards. Use one accent with a monochrome palette. Reserve the accent for gradients, kickers, section numbers, and emphasized words.
 
-候補HTMLの作成後に、同梱の [check-layout.mjs](scripts/check-layout.mjs) を実行する。
+- If a logo is requested, embed it as Base64 and place it at the left of the header. Size it at 72px on the cover and 34px on other pages.
+- Include the document title and page number in the footer. Use the `01 / 03` format.
+- On phones, keep body text at 18px and adjust columns and line breaks to fit the viewport. Print in A4 portrait with one printed page per `.page`. Render gradient text in the dark accent color when printing.
 
-```sh
-node "<このスキルのディレクトリ>/scripts/check-layout.mjs" "<候補HTMLのパス>" --review-dir "<作業ディレクトリ>"
-```
+## Type sizes and spacing
 
-Chromiumでデスクトップ・スマホ幅・印刷用CSSの3条件を描画する。ページ外へのはみ出し、フッターへの重なり、本文などの文字同士や図と文字の衝突を、ページ番号・見出し・該当要素とともに報告する。衝突の場合は両方の要素を表示する。終了コード `1` は配置の問題、描き込まれた文字の重なり候補、または描画確認・OCRの取得失敗。終了コード `2` は実行エラー。Node.jsとPlaywright（Codex同梱版を含む）、ChromeまたはPlaywrightのChromiumを使う。画像の自動検査にはmacOSとSwiftが必要。自動検査を実行できない場合は、利用できるブラウザで同じ3条件を描画して確認し、実行できなかった項目を記録する。
+Use these values for the 1000px-wide A4 layout. The reference check on December 8, 2026 used a print body-text equivalent of 10–12pt and guidance from Japan’s Digital Agency.
 
-画像・SVG・canvas・テンプレートのグラフは、要素の境界を自動で検査する。CSSで描いた図やSVG内で個別に検査したい図形には `data-layout-figure` を付ける。意図的に図の上に置くラベルは、その図とラベルだけをまとめた要素に `data-layout-overlay` を付ける。グループ外の要素との衝突、ページ外へのはみ出し、フッターへの重なりは引き続き検査する。
+- Document title 44–48px, H1 35px, H2 28px, H3 22px
+- Lead 20px with 1.75 line height. Body 18px with 1.8 line height, `.02em` letter spacing, and 30–40 characters per line
+- Table text 15.5px with `16px 18px` cell padding. Captions 14px, source lines 13.5px, footers 14px
+- KPI figures 48px, KPI labels 14.5px, table of contents 17px, callouts 19px
+- 30px below headings and 56px between sections
 
-検出されたページは文字サイズと行間を保ち、節や表を次のページへ移す。表を分ける場合は列見出しを繰り返し、出典を追えるようにする。目次・リンク・ページ番号を更新し、修正したHTMLを再検査する。
+## Common pitfalls
 
-## 描き込まれた文字とスマホ実機の確認
+- If the gradient disappears, check all four `.grad` declarations, especially `color:transparent` and `-webkit-background-clip:text`.
+- Copy the template and replace the text in place to preserve its layout.
+- To preview multiple versions, embed them in one file and switch between them with buttons. Avoid iframes, which can appear blank in the in-app preview. Carry over only `font-family` from each version’s body styles to prevent layout shifts.
 
-1. レイアウト検査は、画像のOCR（macOSのVision）と、2D canvasの文字描画位置を照合する。画像は元の描画と文字色ごとに分離した画像を読み取り、文字領域が重なる候補をページ番号とともに報告する。canvasは同色の文字も描画位置で検査する。背景画像などは対象の要素に `data-layout-raster` を付ける。`review.json` と対応するPNGで検出候補と図中の文字を確認する。OCRで分離が難しい同色・低解像度の文字や、画像としてcanvasに貼り付けた文字もPNGで確認する。配置の問題は文字サイズを保って直し、必要なら図を複数のページに分けて再検査する。
-2. スマホ実機で同じ候補HTMLを開く。既存の実機プレビューを使うか、同じWi-Fiの端末から下のコマンドが表示するURLを開く。プレビューは指定した単一HTMLを配信し、確認後にCtrl+Cで終了する。
+## Pre-delivery layout check
+
+Run the bundled [check-layout.mjs](scripts/check-layout.mjs) after preparing the candidate HTML.
 
 ```sh
-node "<このスキルのディレクトリ>/scripts/preview-on-phone.mjs" "<候補HTMLのパス>" "<Wi-FiのIPv4アドレス>"
+node "<skill-directory>/scripts/check-layout.mjs" "<candidate-html>" --review-dir "<review-directory>"
 ```
 
-3. 縦向きの通常倍率で、本文、最も密な表、図中の数字や凡例を読み、目次からの移動と縦スクロールを確認する。必要に応じて横向きでも確認する。機種・ブラウザ・向き・確認ページを記録する。実機を利用できない場合はスマホ幅で確認し、実機の確認状況を別に伝える。
+The script uses Chromium to render desktop, phone-width, and print layouts. It reports page overflow, footer overlap, and collisions between text blocks or between figures and text. Each report identifies the page number, heading, and affected elements. Collision reports identify both elements. Exit code `1` indicates a layout issue, potential overlap in text drawn into an image or canvas, or a failure to capture a render or run OCR. Exit code `2` indicates an execution error. The script requires Node.js, Playwright (including the version bundled with Codex), and either Chrome or Playwright’s Chromium. Automated image checks require macOS and Swift. If the automated check is unavailable, render and review all three layouts in an available browser and record which checks you could not run.
 
-## 検証チェックリスト(全部YESでなければ直す)
-- [ ] 画面用の `.grad` に4つのCSS指定が揃っている
-- [ ] `class="grad"` が最低2か所(KPIと表紙/強調語)ある
-- [ ] グラデーション開始色が黒になっていない
-- [ ] 見出しが主張文、出典行がある、目次とページ番号が構成と一致している
-- [ ] 本文18px・行間1.8で、狭い画面でも本文と表が横にはみ出さない
-- [ ] 最終候補の全ページを検査し、はみ出し、フッターへの重なり、文字同士や図と文字の意図しない重なりがない
-- [ ] 画像OCRとcanvasの検出結果を描画PNGで確認し、図中の文字の重なり・欠けがない。スマホ実機での確認結果を記録した
-- [ ] A4の印刷プレビューで、目次・フッターを含む全ページが順番どおりに表示され、余分な空白ページがない
+The checker automatically measures the bounds of images, SVGs, canvases, and template charts. Add `data-layout-figure` to CSS-drawn figures or individual SVG shapes that need their own collision checks. For a label intentionally placed over a figure, wrap just that figure and label in an element with `data-layout-overlay`. The checker still looks for collisions outside that group, page overflow, and footer overlap.
 
-## 出力契約
-- 完成したHTMLファイル1つを渡す。説明は短く、どの差し色で作ったかだけ添える
-- 内容が不足している場合は推測で埋めず、不足分を明記して質問する
+On flagged pages, keep the font sizes and line height and move a section or table to the next page. When splitting a table, repeat the column headings and keep the source traceable. Update the table of contents, links, and page numbers, then rerun the check on the revised HTML.
+
+## Check text in graphics and review on a phone
+
+1. The layout checker uses macOS Vision OCR for images and checks where text is drawn in 2D canvases. For images, it reads the original rendering and versions separated by text color, then reports potentially overlapping text regions with their page numbers. It can check canvas text drawn in the same color by comparing drawing positions. Mark elements such as CSS background images with `data-layout-raster`. Use `review.json` and the corresponding PNGs to review flagged areas and text inside figures. Inspect the PNGs for text that is hard for OCR to separate, such as same-color or low-resolution text, and for text pasted into a canvas as an image. Fix layout issues while preserving type sizes. Split crowded figures across pages when needed, then rerun the check.
+2. Open the same candidate HTML on a physical phone. Use an existing device preview or run the command below and open the displayed URL from a device on the same Wi-Fi network. The preview serves the specified HTML file. Stop it with Ctrl+C when finished.
+
+```sh
+node "<skill-directory>/scripts/preview-on-phone.mjs" "<candidate-html>" "<Wi-Fi IPv4 address>"
+```
+
+3. At normal zoom in portrait orientation, read the body text, the densest table, and numbers and legends in figures. Check navigation from the table of contents and vertical scrolling. Check landscape orientation when needed. Record the device model, browser, orientation, and pages reviewed. If a physical phone is unavailable, check at phone width and report the status of physical-device verification separately.
+
+## Verification checklist
+
+Complete every item before delivery.
+
+- [ ] The screen styles for `.grad` include all four CSS declarations.
+- [ ] The gradient class is present on the KPI and on the cover title or an emphasized phrase.
+- [ ] The gradient starts with a dark shade of the accent color.
+- [ ] Headings state takeaways, source lines are present, and the table of contents and page numbers match the structure.
+- [ ] Body text is 18px with 1.8 line height, and body text and tables fit narrow screens without horizontal overflow.
+- [ ] Every page of the final candidate has been checked for overflow, footer overlap, and unintended collisions between text blocks or between figures and text.
+- [ ] Image OCR and canvas results have been reviewed against the rendered PNGs. Text inside figures is free of overlap and clipping, and the physical-phone check results are recorded.
+- [ ] A4 print preview shows every page in order, including the table of contents and footers, with no extra blank pages.
+
+## Deliverable
+
+- Deliver one finished HTML file. Keep the handoff brief and mention the accent color used.
+- If essential information is missing, identify what is needed and ask for it.

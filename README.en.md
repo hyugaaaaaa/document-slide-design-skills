@@ -27,7 +27,7 @@ mkdir -p ~/.claude/skills
 cp -R document-design slide-design ~/.claude/skills/
 ```
 
-Invoke `/document-design` or `/slide-design`. The bundled skill instructions are in Japanese. Specify your preferred output language in the prompt.
+Invoke `/document-design` or `/slide-design`. Specify your preferred output language in the prompt.
 
 ## Review the output
 
