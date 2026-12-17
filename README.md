@@ -4,6 +4,8 @@
 
 Turn notes, briefs, or reference material into standalone HTML documents and presentations. Both skills include Apple-inspired templates with a swappable accent-color gradient.
 
+![Preview of the A4 project status report and two 16:9 slides showing a cover and a bar chart](assets/template-previews.png)
+
 | Skill | What it creates |
 | --- | --- |
 | [`document-design`](https://github.com/hyugaaaaaa/document-slide-design-skills/tree/main/document-design) | A4 reports, guides, and reference documents. The layout adapts to narrow screens and prints one designed page per A4 sheet. |
